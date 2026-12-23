@@ -54,3 +54,15 @@ Do not claim operational readiness or deploy for critical decisions until evalua
 - [ ] Conduct practitioner-led pilot sessions using fictional data
 - [ ] Review accessibility and Urdu translations independently
 - [ ] Record genuine feedback and prioritize fixes; do not claim adoption until supported
+
+## Phase 5 — Public launch and evaluation
+
+- [x] Founder and launch resource page
+- [x] Fictional pilot protocol and blank results template
+- [x] Demonstration storyboard and voluntary outreach drafts
+- [x] Release notes and public documentation
+- [ ] Independent opt-in fictional pilot; publish only reviewed aggregate findings
+- [ ] Record demonstration video, with captions and fictional-data notice
+- [ ] Address reproducible issues and independently review accessibility and Urdu terminology
+
+No applications, endorsements or outreach are implied by the materials.

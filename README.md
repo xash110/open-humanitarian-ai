@@ -4,6 +4,18 @@ An offline-first, open-source toolkit for humanitarian needs assessment, relief 
 
 **Status:** early prototype (v0.4.0). The browser dashboard uses deterministic calculations; the optional synthetic-only local model demo requires a separate installed model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
 
+## Public launch and pilot resources
+
+- [Live launch and founder portfolio](https://xash110.github.io/open-humanitarian-ai/launch.html)
+- [GitHub releases](https://github.com/xash110/open-humanitarian-ai/releases)
+- [Fictional pilot evaluation protocol](launch/PILOT_PROTOCOL.md) — 13 repeatable tasks and consent/privacy guidance
+- [Blank pilot results template](launch/PILOT_RESULTS_TEMPLATE.md) — no independent results supplied
+- [Demonstration walkthrough and recording script](launch/DEMO_WALKTHROUGH.md)
+- [Community engagement kit](launch/COMMUNITY_ENGAGEMENT.md)
+- [Release notes](launch/RELEASE_NOTES.md)
+
+Independent user testing, language review, accessibility review and field validation remain outstanding. Outreach materials are drafts, not evidence of invitations or partnerships.
+
 ## Features
 
 | Tool | What it does |
