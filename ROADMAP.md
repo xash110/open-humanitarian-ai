@@ -1,0 +1,27 @@
+# Roadmap
+
+This roadmap describes ambitions, not commitments, adoption or partnerships.
+
+## v0.1 — Initial prototype
+
+- [x] Aggregate needs and supply calculations
+- [x] Draft reports and small-cell suppression
+- [x] Fixed English and Urdu communication drafts
+- [x] Synthetic examples, CLI and automated tests
+- [x] Privacy and contribution guidance
+
+## Next — Reliability and accessibility
+
+- [ ] Collect feedback from humanitarian practitioners and affected-community representatives using synthetic scenarios.
+- [ ] Define versioned data schemas and handle missing estimates without treating them as zero.
+- [ ] Add CSV import with explicit validation and accessibility-focused documentation.
+- [ ] Review and expand translated message templates with native speakers.
+
+## Later — Responsible AI experiments
+
+- [ ] Evaluate optional local model assistance on synthetic text, including hallucination and bias tests.
+- [ ] Require explicit opt-in, human approval, and documented model limitations.
+- [ ] Explore interoperable aggregate reporting formats and accessibility improvements.
+- [ ] Establish independent review before any pilot using real operational data.
+
+Do not claim operational readiness or deploy for critical decisions until evaluated with relevant practitioners and appropriate governance.

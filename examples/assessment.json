@@ -1,0 +1,6 @@
+[
+  {"zone": "Z01", "sector": "water", "households_needing": 120, "households_reached": 65},
+  {"zone": "Z02", "sector": "water", "households_needing": 80, "households_reached": 35},
+  {"zone": "Z01", "sector": "shelter", "households_needing": 50, "households_reached": 30},
+  {"zone": "Z02", "sector": "hygiene", "households_needing": 9, "households_reached": 3}
+]

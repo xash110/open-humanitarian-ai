@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local operational files (never commit real beneficiary data)
+/private-data/
+/local-data/
+/output/
+.env.*

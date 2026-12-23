@@ -1,0 +1,4 @@
+[
+  {"item": "water", "target": 1500, "available": 900},
+  {"item": "shelter", "target": 50, "available": 60}
+]
