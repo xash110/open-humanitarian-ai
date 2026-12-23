@@ -1,4 +1,4 @@
-import {SECTORS,UNITS,HEADERS,EXAMPLES,validate,parseCSV,toCSV,assess,supplies,distribution,reportRows,reportCSV,PLAN_TASKS,planProgress,syntheticPrompt} from './core.mjs';
+import {SECTORS,UNITS,HEADERS,EXAMPLES,validate,parseCSV,toCSV,assess,supplies,distribution,reportRows,reportCSV,PLAN_TASKS,planProgress,syntheticPrompt} from './core.mjs?v=0.3.0';
 const words={
  subtitle:['Humanitarian planning dashboard','انسانی امداد کی منصوبہ بندی'],
  workspace:['PLANNING WORKSPACE','منصوبہ بندی'],heading:['Plan assistance with clarity.','امداد کی واضح منصوبہ بندی کریں۔'],
