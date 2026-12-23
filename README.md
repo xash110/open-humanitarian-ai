@@ -2,7 +2,7 @@
 
 An offline-first, open-source toolkit for humanitarian needs assessment, relief planning and accessible communication. The aim is to help small organizations and volunteers turn aggregate estimates into transparent planning information without uploading sensitive data.
 
-**Status:** early prototype (v0.2.0). The current release is deterministic Python, not a trained AI model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
+**Status:** early prototype (v0.3.0). The browser dashboard uses deterministic calculations; the optional synthetic-only local model demo requires a separate installed model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
 
 ## Features
 
@@ -65,7 +65,7 @@ See [Privacy and safe use](PRIVACY.md) for limits and data handling, [Roadmap](R
 
 MIT; see [LICENSE](LICENSE). Maintained under the GitHub account [xash110](https://github.com/xash110).
 
-## Browser dashboard (v0.2)
+## Browser dashboard (v0.3)
 
 The dashboard in [docs/](docs/) is a static, dependency-free application. Run it locally:
 
@@ -89,3 +89,28 @@ node --test tests/dashboard.test.mjs
 ```
 
 The static docs folder can be hosted with GitHub Pages (main branch, /docs folder); hosting is separate from local processing. GitHub may log ordinary page request metadata; no case data should be entered in public demo contexts.
+
+## Version 0.3: response planning and reporting
+
+[Open the live dashboard](https://xash110.github.io/open-humanitarian-ai/).
+
+- The distribution ledger reconciles opening stock plus receipts minus distributed quantities; it rejects over-distribution and duplicate items. Use one period and the predefined item units. It does not allocate aid or replace physical reconciliation.
+- Distribution CSV headers: `item,opening,received,distributed`.
+- The checklist tracks human review steps in memory; it is not a readiness score or emergency protocol.
+- Assessment reports include coverage percentages, draft review questions and data provenance. The small-cell-suppressed report can be downloaded as text, Excel-compatible CSV, or printed/saved as PDF through the browser. Review disclosure risk before exporting; suppression is not anonymity.
+- The bilingual draft-message panel includes fixed feedback and verification messages for local review.
+- The synthetic AI prompt generator uses only the built-in example; user-entered records are never included.
+
+## Optional local model demo
+
+The public dashboard does not execute a model or make API requests. A separate command-line experiment can ask an already installed local Ollama model to draft a report from fixed fictional aggregate data only. This requires an existing local installation with cloud features disabled and an installed model; no model or paid API is bundled. See [Ollama documentation](https://docs.ollama.com/faq) for local configuration. The command checks installed model names before generation and will not request downloads. Replace the example model name below with your exact installed local model name:
+
+```bash
+python -m humanitarian.ai_demo --model YOUR_MODEL_NAME --language en --confirm-local
+```
+
+The command sends the synthetic prompt only to loopback at 127.0.0.1:11434, not to the hosted dashboard. The local server itself is outside the toolkit's control: confirm it is local-only before proceeding. It cannot accept beneficiary data. Model text may be inaccurate, biased or unsafe; verify all claims. It is not integrated into the operational report, nor is it approved for real-life decisions. The adapter is tested with mocked responses; real model quality has not been assessed.
+
+## Founder
+
+Zahid Ali Shah is a humanitarian practitioner with experience in humanitarian coordination and disaster response. He founded Open Humanitarian AI to make transparent, accessible planning tools available to smaller organizations and volunteers. This is an independent project; no employer, organization or partnership endorsement is claimed.

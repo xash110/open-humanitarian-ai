@@ -33,3 +33,13 @@ Do not claim operational readiness or deploy for critical decisions until evalua
 - [x] Downloadable draft assessment report with suppression and review acknowledgment
 - [x] Automated dashboard logic tests and parity checks against Python
 - [ ] Independent Urdu language, accessibility and practitioner review
+
+## v0.3 — Planning and responsible drafting
+
+- [x] Aggregate distribution ledger with stock reconciliation
+- [x] Response review checklist, coverage charts and report CSV
+- [x] Print/PDF report option and bilingual communication drafts
+- [x] Synthetic-only AI prompt and optional local-model demo adapter
+- [x] Founder profile and refreshed dashboard branding
+- [ ] Evaluate local model output quality and harms using synthetic scenarios
+- [ ] Independent Urdu, accessibility, privacy and humanitarian practitioner review

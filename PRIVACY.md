@@ -25,3 +25,9 @@ No privacy compliance certification, formal security audit or field validation i
 ## Browser dashboard
 
 The static dashboard processes CSV and edits in browser memory, without sending records to a server. It uses no third-party scripts, persistent browser storage, telemetry or external AI. A restrictive content security policy disables application network connections. A static hosting provider can still receive ordinary page request metadata. Downloads, browser extensions, screenshots and operating-system history may retain information. Refreshing clears working records. The report acknowledgment is a reminder, not an authorization mechanism. Only use synthetic or approved aggregate data; never share internal CSV by default.
+
+## Version 0.3 safeguards
+
+Distribution records use predefined items and integer counts, not individual distributions or recipient identifiers. The planning checklist uses fixed review statements; it stores no free-text details. Report CSVs apply the same threshold as text/print drafts and include draft status and threshold metadata. Printing through the in-app control requires the same human acknowledgment; browser screenshots and dev tools are outside the toolkit's control.
+
+The AI prompt feature uses only fixed synthetic figures, never operational input. The optional Python model demo connects directly to the local loopback service after explicit confirmation; no model is automatically downloaded or bundled. The runner's own network and storage behavior is outside our control; use only a local-only configuration. Model output is unverified and never automatically applied to a report or decision.

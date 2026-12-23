@@ -29,3 +29,42 @@ test('suppress small sectors, small reached and small gaps',()=>{
  for(const r of [{needing:30,reached:29,gap:1},{needing:30,reached:1,gap:29},{needing:9,reached:0,gap:9}])assert.deepEqual(shareable([r]),[]);
  assert.throws(()=>shareable([],9),/threshold/);
 });
+
+import {distribution,reportRows,reportCSV,PLAN_TASKS,planProgress,syntheticPrompt} from '../docs/core.mjs';
+test('distribution stock reconciliation',()=>{
+ const r=distribution(EXAMPLES.distribution);
+ assert.equal(r.find(x=>x.item==='water').balance,750);
+ assert.equal(r.find(x=>x.item==='shelter').balance,35);
+});
+test('distribution CSV round trip',()=>assert.deepEqual(parseCSV('distribution',toCSV('distribution',EXAMPLES.distribution)),EXAMPLES.distribution));
+test('distribution rejects excess and duplicate',()=>{
+ const row={item:'water',opening:10,received:5,distributed:16};
+ assert.throws(()=>distribution([row]),/stock/);
+ const valid={...row,distributed:15}; assert.throws(()=>distribution([valid,valid]),/duplicate/);
+});
+test('report CSV contains only suppressed, aggregate safe rows and draft label',()=>{
+ const csv=reportCSV(EXAMPLES.assessment,10,'synthetic');
+ assert.match(csv,/draft,synthetic,10,water,200,100,100,50/);
+ assert(!csv.includes('hygiene'));assert(!csv.includes('Z01'));
+ assert.equal(reportRows(EXAMPLES.assessment,10).find(r=>r.sector==='shelter').coverage,60);
+ assert.equal(reportCSV(EXAMPLES.assessment,101).split('\r\n').length,2);
+});
+test('report rejects formula source and low threshold',()=>{
+ assert.throws(()=>reportCSV(EXAMPLES.assessment,10,'=bad'),/schema/);
+ assert.throws(()=>reportCSV(EXAMPLES.assessment,9),/threshold/);
+});
+test('planning checklist is finite and does not duplicate completion',()=>{
+ assert.deepEqual(planProgress([]),{completed:0,total:6,remaining:[...PLAN_TASKS]});
+ assert.equal(planProgress(PLAN_TASKS).completed,6);
+ assert.throws(()=>planProgress(['verify','verify']),/schema/);
+ assert.throws(()=>planProgress(['unknown']),/schema/);
+});
+test('AI prompt is synthetic, suppressed, bilingual and contains guardrails',()=>{
+ for(const lang of ['en','ur']){
+  const prompt=syntheticPrompt(lang);
+  assert.match(prompt,/SYNTHETIC/);assert.match(prompt,/Do not invent/);
+  assert(!prompt.includes('hygiene'));assert(!prompt.includes('Z01'));
+ }
+ assert.match(syntheticPrompt('ur'),/Urdu/);
+ assert.throws(()=>syntheticPrompt('xx'),/schema/);
+});

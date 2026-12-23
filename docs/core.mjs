@@ -1,10 +1,11 @@
 // Pure offline data operations; no DOM, storage, or network.
 export const SECTORS = ['water','food','shelter','hygiene','other'];
 export const UNITS = Object.freeze({water:'litres',food:'packages',shelter:'kits',hygiene:'kits'});
-export const HEADERS = {assessment:['zone','sector','households_needing','households_reached'],supply:['item','target','available']};
+export const HEADERS = {assessment:['zone','sector','households_needing','households_reached'],supply:['item','target','available'],distribution:['item','opening','received','distributed']};
 export const EXAMPLES = {
  assessment:[{zone:'Z01',sector:'water',households_needing:120,households_reached:65},{zone:'Z02',sector:'water',households_needing:80,households_reached:35},{zone:'Z01',sector:'shelter',households_needing:50,households_reached:30},{zone:'Z02',sector:'hygiene',households_needing:9,households_reached:3}],
- supply:[{item:'water',target:1500,available:900},{item:'shelter',target:50,available:60}]
+ supply:[{item:'water',target:1500,available:900},{item:'shelter',target:50,available:60}],
+ distribution:[{item:'water',opening:900,received:500,distributed:650},{item:'shelter',opening:60,received:20,distributed:45}]
 };
 const fail = code => {throw new Error(code)};
 function count(value) {
@@ -26,6 +27,11 @@ export function validate(mode, rows) {
   }
   if(!Object.hasOwn(UNITS,r.item)) fail('schema');
   if(seen.has(r.item)) fail('duplicate'); seen.add(r.item);
+  if(mode==='distribution'){
+   const opening=count(r.opening),received=count(r.received),distributed=count(r.distributed);
+   if(distributed>opening+received)fail('stock');
+   return {item:r.item,opening,received,distributed};
+  }
   return {item:r.item,target:count(r.target),available:count(r.available)};
  });
 }
@@ -68,4 +74,30 @@ export function supplies(rows){
 export function shareable(rows,minimum=10){
  if(!Number.isSafeInteger(minimum)||minimum<10)fail('threshold');
  return rows.filter(r=>r.needing>=minimum&&['needing','reached','gap'].every(k=>r[k]===0||r[k]>=minimum));
+}
+
+export function distribution(rows){
+ return validate('distribution',rows).map(r=>({...r,unit:UNITS[r.item],balance:r.opening+r.received-r.distributed})).sort((a,b)=>a.item.localeCompare(b.item,'en'));
+}
+// Report exports accept assessment input only and apply suppression themselves.
+export function reportRows(records,minimum=10){
+ return shareable(assess(records),minimum).map(r=>({...r,coverage:r.needing?Math.round(1000*r.reached/r.needing)/10:0}));
+}
+export function reportCSV(records,minimum=10,source='user_aggregate'){
+ if(!['synthetic','user_aggregate'].includes(source))fail('schema');
+ const keys=['sector','needing','reached','gap','coverage'];
+ return ['status,data_source,minimum_count,'+keys.join(','),...reportRows(records,minimum).map(r=>['draft',source,minimum,...keys.map(k=>r[k])].join(','))].join('\r\n')+'\r\n';
+}
+export const PLAN_TASKS=Object.freeze(['verify','coordinate','assessTask','stockTask','feedbackTask','reviewTask']);
+export function planProgress(done){
+ if(!Array.isArray(done)||new Set(done).size!==done.length||done.some(k=>!PLAN_TASKS.includes(k)))fail('schema');
+ return {completed:done.length,total:PLAN_TASKS.length,remaining:PLAN_TASKS.filter(k=>!done.includes(k))};
+}
+// Only built-in fixtures can be included in the model handoff; never user input.
+export function syntheticPrompt(language='en'){
+ if(!['en','ur'].includes(language))fail('schema');
+ const facts=reportRows(EXAMPLES.assessment,10).map(r=>({sector:r.sector,needing:r.needing,reached:r.reached,gap:r.gap}));
+ return 'SYNTHETIC TRAINING EXAMPLE ONLY. Draft a short situation report in '+(language==='ur'?'Urdu':'English')+
+  '. Use only these provided, privacy-filtered fictional aggregate figures: '+JSON.stringify(facts)+
+  '. Do not invent facts, dates, places, causes or population totals. Do not infer suppressed sectors or make allocation, emergency dispatch or eligibility decisions. Distinguish observed figures from questions requiring human review. Label the output as a draft for human verification.';
 }
