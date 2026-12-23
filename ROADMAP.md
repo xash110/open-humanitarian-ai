@@ -43,3 +43,14 @@ Do not claim operational readiness or deploy for critical decisions until evalua
 - [x] Founder profile and refreshed dashboard branding
 - [ ] Evaluate local model output quality and harms using synthetic scenarios
 - [ ] Independent Urdu, accessibility, privacy and humanitarian practitioner review
+
+## v0.4 — Fictional pilot and community onboarding
+
+- [x] Project homepage, mission and factual founder profile
+- [x] Fictional flood, earthquake and displacement exercises
+- [x] Project activities, illustrative budgets, aggregate volunteer capacity and monitoring indicators
+- [x] English/Urdu user manual and structured public issue feedback draft
+- [x] Additional calculation and scenario tests
+- [ ] Conduct practitioner-led pilot sessions using fictional data
+- [ ] Review accessibility and Urdu translations independently
+- [ ] Record genuine feedback and prioritize fixes; do not claim adoption until supported

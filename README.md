@@ -2,7 +2,7 @@
 
 An offline-first, open-source toolkit for humanitarian needs assessment, relief planning and accessible communication. The aim is to help small organizations and volunteers turn aggregate estimates into transparent planning information without uploading sensitive data.
 
-**Status:** early prototype (v0.3.0). The browser dashboard uses deterministic calculations; the optional synthetic-only local model demo requires a separate installed model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
+**Status:** early prototype (v0.4.0). The browser dashboard uses deterministic calculations; the optional synthetic-only local model demo requires a separate installed model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
 
 ## Features
 
@@ -65,7 +65,7 @@ See [Privacy and safe use](PRIVACY.md) for limits and data handling, [Roadmap](R
 
 MIT; see [LICENSE](LICENSE). Maintained under the GitHub account [xash110](https://github.com/xash110).
 
-## Browser dashboard (v0.3)
+## Browser dashboard (v0.4)
 
 The dashboard in [docs/](docs/) is a static, dependency-free application. Run it locally:
 
@@ -85,7 +85,7 @@ Files are processed in browser memory, not uploaded. Refreshing discards edits; 
 Run the dashboard logic tests with Node.js 20+ and Python installed:
 
 ```bash
-node --test tests/dashboard.test.mjs
+node --test tests/*.test.mjs
 ```
 
 The static docs folder can be hosted with GitHub Pages (main branch, /docs folder); hosting is separate from local processing. GitHub may log ordinary page request metadata; no case data should be entered in public demo contexts.
@@ -114,3 +114,15 @@ The command sends the synthetic prompt only to loopback at 127.0.0.1:11434, not 
 ## Founder
 
 Zahid Ali Shah is a humanitarian practitioner with experience in humanitarian coordination and disaster response. He founded Open Humanitarian AI to make transparent, accessible planning tools available to smaller organizations and volunteers. This is an independent project; no employer, organization or partnership endorsement is claimed.
+
+## Version 0.4: public homepage and fictional pilot
+
+- [Homepage](https://xash110.github.io/open-humanitarian-ai/) — project purpose, founder profile and workspace navigation.
+- [Pilot workspace](https://xash110.github.io/open-humanitarian-ai/pilot.html) — three entirely invented disaster/displacement scenarios, project activity and budget tracking, aggregate volunteer gaps, and monitoring indicators. Edit integers only. Budget labels are USD, PKR or EUR and do not perform currency conversion; fictional spend is not project expenditure.
+- [Assessment workspace](https://xash110.github.io/open-humanitarian-ai/workspace.html) — existing needs, supply, distribution, draft reporting and synthetic-only AI prompt tools. Scenario links load matching built-in datasets; pages do not synchronize records.
+- [Bilingual user manual](https://xash110.github.io/open-humanitarian-ai/manual.html) — English and Urdu guidance; translations await independent review.
+- [Community contribution guidelines](CONTRIBUTING.md) and public pilot issue template — user-driven feedback, not automated sending.
+
+Project tasks are bounded by planned counts; a negative remaining budget means spend exceeds the entered plan. Volunteer roles should be disjoint to avoid counting the same person twice. Indicators use user-supplied target/actual counts: target zero yields no percentage and >100% is possible without implying impact. All demo cases are illustrative, not factual incidents, field outcomes or adoption metrics. No operational data should be entered into the fictional pilot workspace. A feedback draft contains only selected scenario, area and rating; users may download it, or explicitly open a prefilled public GitHub issue to review and submit themselves. No storage or automatic submissions.
+
+The homepage and all tools run on free static hosting. The website's interface is not a hosted model or an emergency-response system. Verification with practitioners and affected communities remains necessary.

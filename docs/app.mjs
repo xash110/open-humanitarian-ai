@@ -1,5 +1,7 @@
-import {SECTORS,UNITS,HEADERS,EXAMPLES,validate,parseCSV,toCSV,assess,supplies,distribution,reportRows,reportCSV,PLAN_TASKS,planProgress,syntheticPrompt} from './core.mjs?v=0.3.0';
+import {SECTORS,UNITS,HEADERS,EXAMPLES,validate,parseCSV,toCSV,assess,supplies,distribution,reportRows,reportCSV,PLAN_TASKS,planProgress,syntheticPrompt} from './core.mjs?v=0.4.0';
+import {scenarioFor} from './pilot-core.mjs?v=0.4.0';
 const words={
+ floodScenario:['Fictional flood','فرضی سیلاب'],earthquakeScenario:['Fictional earthquake','فرضی زلزلہ'],displacementScenario:['Fictional displacement','فرضی نقل مکانی'],homeNav:['Home','مرکزی صفحہ'],pilotNav:['Pilot workspace','آزمائشی منصوبہ'],manualNav:['User manual','استعمال کی ہدایات'],
  subtitle:['Humanitarian planning dashboard','انسانی امداد کی منصوبہ بندی'],
  workspace:['PLANNING WORKSPACE','منصوبہ بندی'],heading:['Plan assistance with clarity.','امداد کی واضح منصوبہ بندی کریں۔'],
  intro:['Assess needs, track relief supplies and prepare privacy-conscious draft reports.','ضروریات کا جائزہ لیں، امدادی سامان کا حساب رکھیں اور رازداری کے ساتھ رپورٹ تیار کریں۔'],
@@ -11,7 +13,7 @@ const words={
  report:['Draft situation report','صورتحال کی مسودہ رپورٹ'],reportHelp:['Small nonzero cells are suppressed. This does not guarantee anonymity.','کم تعداد والے غیر صفر اعداد حذف ہوتے ہیں۔ مکمل گمنامی کی ضمانت نہیں۔'],
  threshold:['Minimum reportable count (10 or more)','رپورٹ کی کم از کم تعداد (10 یا زیادہ)'],
  review:['I will review disclosure risks and obtain authorization before sharing.','شیئر کرنے سے پہلے رازداری کے خطرات کا جائزہ لے کر اجازت حاصل کروں گا۔'],
- download:['Download draft report','مسودہ رپورٹ محفوظ کریں'],footer:['Prototype v0.3 · MIT License · Not field-validated','ابتدائی نمونہ v0.3 · MIT لائسنس · عملی تصدیق نہیں'],github:['View source on GitHub','GitHub پر کوڈ دیکھیں'],
+ download:['Download draft report','مسودہ رپورٹ محفوظ کریں'],footer:['Prototype v0.4 · MIT License · Not field-validated','ابتدائی نمونہ v0.4 · MIT لائسنس · عملی تصدیق نہیں'],github:['View source on GitHub','GitHub پر کوڈ دیکھیں'],
  zone:['Zone code','علاقے کا کوڈ'],sector:['Sector','شعبہ'],households_needing:['Households needing','ضرورت مند گھرانے'],households_reached:['Households reached','امداد پانے والے گھرانے'],item:['Item','سامان'],target:['Target','ہدف'],available:['Available','دستیاب'],unit:['Unit','اکائی'],shortfall:['Shortfall','کمی'],surplus:['Surplus','اضافی'],needing:['Households needing','ضرورت مند گھرانے'],reached:['Reached','امداد یافتہ'],gap:['Remaining gap','باقی ضرورت'],
  water:['Water','پانی'],food:['Food','خوراک'],shelter:['Shelter','رہائش'],hygiene:['Hygiene','صفائی'],other:['Other','دیگر'],litres:['Litres','لیٹر'],packages:['Packages','پیکج'],kits:['Kits','کٹ'],
  remove:['Remove','حذف کریں'],synthetic:['Synthetic example data','فرضی مثالی اعداد'],custom:['User-entered aggregate data','صارف کے درج کردہ مجموعی اعداد'],empty:['No records. Add a row or import CSV.','کوئی اندراج نہیں۔ قطار شامل کریں یا CSV درآمد کریں۔'],
@@ -28,7 +30,8 @@ const words={
  commTitle:['Community communication','کمیونٹی سے رابطہ'],commHelp:['Fixed message drafts for human translation and cultural review.','ترجمے اور ثقافتی جائزے کے لیے تیار مسودے۔'],feedbackTitle:['Feedback','رائے'],feedbackMessage:['Your feedback is welcome. You do not need to share personal details here.','آپ کی رائے کا خیر مقدم ہے۔ یہاں ذاتی معلومات دینا ضروری نہیں۔'],verifyTitle:['Verification','تصدیق'],verifyMessage:['Please confirm assistance details with your local response team.','براہ کرم امداد کی تفصیلات اپنی مقامی امدادی ٹیم سے تصدیق کر لیں۔'],
  founderLabel:['PROJECT FOUNDER','منصوبے کے بانی'],founderName:['Zahid Ali Shah','زاہد علی شاہ'],founderBio:['A humanitarian practitioner with experience in humanitarian coordination and disaster response. He founded Open Humanitarian AI to make transparent, accessible planning tools available to smaller organizations and volunteers.','انسانی امداد کے شعبے میں کام کرتے ہیں اور امدادی رابطہ کاری اور آفات سے نمٹنے کا تجربہ رکھتے ہیں۔ انہوں نے چھوٹی تنظیموں اور رضاکاروں کے لیے قابل رسائی اور شفاف منصوبہ بندی کے آلات بنانے کی غرض سے Open Humanitarian AI قائم کیا۔'],founderDisclaimer:['Independent open-source project. No institutional affiliation or endorsement is claimed.','آزاد اوپن سورس منصوبہ۔ کسی ادارے کی وابستگی یا توثیق کا دعویٰ نہیں۔']
 };
-let lang=0,mode='assessment',rows=structuredClone(EXAMPLES),synthetic={assessment:true,supply:true,distribution:true},valid=false,report='',reportData='',done=[];
+const scenario= new URLSearchParams(location.search).get('scenario');
+let lang=0,mode='assessment',rows=structuredClone(scenarioFor(scenario)?.dashboard || EXAMPLES),synthetic={assessment:true,supply:true,distribution:true},valid=false,report='',reportData='',done=[];
 const $=id=>document.getElementById(id), t=k=>words[k]?.[lang]??k;
 const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
 const numeric=k=>['households_needing','households_reached','target','available','opening','received','distributed'].includes(k);
@@ -41,7 +44,7 @@ function setLanguage(){
 }
 function render(){
  for(const m of ['assessment','supply','distribution'])$(m).setAttribute('aria-pressed',String(mode===m));
- $('source').textContent=t(synthetic[mode]?'synthetic':'custom');
+ $('source').textContent=synthetic[mode]&&scenarioFor(scenario)?t(scenario+'Scenario'):t(synthetic[mode]?'synthetic':'custom');
  $('schema').textContent='CSV: '+HEADERS[mode].join(', ');$('schema').dir='ltr';
  $('report-panel').hidden=mode!=='assessment';$('mode-help').textContent=t(mode+'Help');
  const table=$('input-table'), head=el('tr');
@@ -102,7 +105,7 @@ function download(name,text,type){
 }
 $('language').onclick=()=>{lang=1-lang;resetReview();setLanguage()};
 for(const m of ['assessment','supply','distribution'])$(m).onclick=()=>{mode=m;resetReview();render()};
-$('example').onclick=()=>{if(rows[mode].length&&!confirm(t('confirmClear')))return;rows[mode]=structuredClone(EXAMPLES[mode]);synthetic[mode]=true;resetReview();render()};
+$('example').onclick=()=>{if(rows[mode].length&&!confirm(t('confirmClear')))return;rows[mode]=structuredClone((scenarioFor(scenario)?.dashboard || EXAMPLES)[mode]);synthetic[mode]=true;resetReview();render()};
 $('clear').onclick=()=>{if(rows[mode].length&&!confirm(t('confirmClear')))return;rows[mode]=[];synthetic[mode]=false;resetReview();render()};
 $('add').onclick=()=>{if(rows[mode].length>=10000){$('error').textContent=t('size');return}rows[mode].push(mode==='assessment'?{zone:'Z01',sector:'water',households_needing:0,households_reached:0}:mode==='supply'?{item:'water',target:0,available:0}:{item:'water',opening:0,received:0,distributed:0});synthetic[mode]=false;resetReview();render()};
 $('csv').onchange=async()=>{const file=$('csv').files[0], selected=mode;$('csv').value='';if(!file)return;

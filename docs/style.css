@@ -7,3 +7,5 @@ header{background:#103b40;border-bottom:3px solid #4ebfa7}.brand strong{font-siz
  main{padding:0;max-width:none}#report-panel{border:0;box-shadow:none;padding:0;margin:0}#report-preview{background:white;padding:0;font-size:12pt}
  body:not(.report-approved) #report-panel{display:none!important}
 }
+
+.site-nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}.site-nav a{font-weight:650}

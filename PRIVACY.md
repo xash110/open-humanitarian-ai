@@ -31,3 +31,9 @@ The static dashboard processes CSV and edits in browser memory, without sending 
 Distribution records use predefined items and integer counts, not individual distributions or recipient identifiers. The planning checklist uses fixed review statements; it stores no free-text details. Report CSVs apply the same threshold as text/print drafts and include draft status and threshold metadata. Printing through the in-app control requires the same human acknowledgment; browser screenshots and dev tools are outside the toolkit's control.
 
 The AI prompt feature uses only fixed synthetic figures, never operational input. The optional Python model demo connects directly to the local loopback service after explicit confirmation; no model is automatically downloaded or bundled. The runner's own network and storage behavior is outside our control; use only a local-only configuration. Model output is unverified and never automatically applied to a report or decision.
+
+## Version 0.4 pilot privacy
+
+The fictional pilot workspace has only enumerated scenario, activity, role and indicator categories plus bounded numeric counts and currency labels. No names, precise locations or free-text fields are accepted in the calculations. Records, checklist state and edits remain in browser memory. Separate pages do not synchronize; save any internal working material locally if appropriate. CSV exports for pilot exercises are not safe public data releases.
+
+Feedback is a locally generated structured draft with scenario, category and rating. Downloading the draft is local. Choosing to open the public GitHub issue link sends these selections as a prefilled draft to GitHub; the user must review and submit it manually. GitHub issues are public; never include real cases, identifying details, actual locations, or operational information. No feedback statistics or adoption data are collected by the website itself.
