@@ -25,3 +25,11 @@ This roadmap describes ambitions, not commitments, adoption or partnerships.
 - [ ] Establish independent review before any pilot using real operational data.
 
 Do not claim operational readiness or deploy for critical decisions until evaluated with relevant practitioners and appropriate governance.
+
+## v0.2 — Browser dashboard
+
+- [x] Static dependency-free dashboard, English and Urdu interface
+- [x] Editable aggregate records and strict CSV import/export
+- [x] Downloadable draft assessment report with suppression and review acknowledgment
+- [x] Automated dashboard logic tests and parity checks against Python
+- [ ] Independent Urdu language, accessibility and practitioner review

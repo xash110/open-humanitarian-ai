@@ -21,3 +21,7 @@ Before sharing, review the audience, purpose, geography, overlapping releases, r
 - If sensitive information is exposed, stop further sharing and follow the responsible organization's incident response process.
 
 No privacy compliance certification, formal security audit or field validation is claimed. See [Contributing](CONTRIBUTING.md) for reporting concerns.
+
+## Browser dashboard
+
+The static dashboard processes CSV and edits in browser memory, without sending records to a server. It uses no third-party scripts, persistent browser storage, telemetry or external AI. A restrictive content security policy disables application network connections. A static hosting provider can still receive ordinary page request metadata. Downloads, browser extensions, screenshots and operating-system history may retain information. Refreshing clears working records. The report acknowledgment is a reminder, not an authorization mechanism. Only use synthetic or approved aggregate data; never share internal CSV by default.

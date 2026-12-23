@@ -13,3 +13,5 @@ Keep the runtime dependency-free where practical. Validate inputs, avoid hidden 
 Be respectful, inclusive and constructive. Do not post case details, identifying information, personal attacks or discriminatory content. Raise safety concerns promptly without exposing affected individuals.
 
 For a security or privacy vulnerability, use GitHub private vulnerability reporting if enabled. Otherwise open a minimal issue requesting a private contact channel, without publishing exploit details or sensitive records.
+
+For dashboard changes, also run `node --test tests/dashboard.test.mjs` with Node.js 20+ and Python available. Test both languages, keyboard navigation and narrow screens. Keep the dashboard offline-first, avoid external resources and use synthetic CSV only.

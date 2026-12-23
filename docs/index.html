@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Open Humanitarian AI — Planning dashboard</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">+</span><div><strong>Open Humanitarian AI</strong><small data-t="subtitle">Humanitarian planning dashboard</small></div></div><button id="language" lang="ur">اردو</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow" data-t="workspace">PLANNING WORKSPACE</p><h1 data-t="heading">Plan assistance with clarity.</h1><p data-t="intro">Assess needs, track relief supplies and prepare privacy-conscious draft reports.</p></div><div class="status"><span class="dot"></span><span data-t="local">Local processing · no uploads</span></div></section>
+<aside class="notice" data-t="warning">Use synthetic or approved aggregate figures only. Do not enter identifying information. This prototype is not for emergency dispatch or aid eligibility decisions.</aside>
+<nav class="tabs" aria-label="Workspace"><button id="assessment" aria-pressed="true" data-t="assessment">Needs assessment</button><button id="supply" aria-pressed="false" data-t="supply">Relief supplies</button></nav>
+<section class="panel">
+<div class="section-head"><div><h2 data-t="input">Input records</h2><p id="source"></p></div><div class="actions"><button id="example" data-t="example">Load example</button><button id="clear" data-t="clear">Clear</button></div></div>
+<div class="tools"><label class="file-button" for="csv" data-t="import">Import CSV</label><input id="csv" type="file" accept=".csv,text/csv" aria-label="Import CSV"><button id="template" data-t="template">CSV template</button><button id="add" data-t="add">Add row</button><button id="export" data-t="export">Export internal CSV</button></div>
+<p class="hint" id="schema"></p>
+<div class="table-wrap"><table id="input-table"><thead></thead><tbody></tbody></table></div>
+<p id="error" role="alert"></p>
+</section>
+<section class="panel results"><div class="section-head"><div><h2 data-t="results">Planning overview</h2><p data-t="internal">Internal working figures — verify before use.</p></div></div><div id="cards" class="cards"></div><div class="table-wrap"><table id="result-table"><thead></thead><tbody></tbody></table></div></section>
+<section class="panel" id="report-panel"><div class="section-head"><div><h2 data-t="report">Draft situation report</h2><p data-t="reportHelp">Small nonzero cells are suppressed. This does not guarantee anonymity.</p></div></div>
+<label for="threshold" data-t="threshold">Minimum reportable count (10 or more)</label><input type="number" id="threshold" min="10" value="10" step="1">
+<pre id="report-preview" tabindex="0"></pre>
+<label class="check"><input id="review" type="checkbox"><span data-t="review">I will review disclosure risks and obtain authorization before sharing.</span></label>
+<button id="download-report" disabled data-t="download">Download draft report</button>
+</section>
+<footer><span data-t="footer">Prototype v0.2 · MIT License · No AI model or field validation</span><a href="https://github.com/xash110/open-humanitarian-ai" data-t="github">View source on GitHub</a></footer>
+</main>
+</body></html>

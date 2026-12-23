@@ -2,7 +2,7 @@
 
 An offline-first, open-source toolkit for humanitarian needs assessment, relief planning and accessible communication. The aim is to help small organizations and volunteers turn aggregate estimates into transparent planning information without uploading sensitive data.
 
-**Status:** early prototype (v0.1.0). The current release is deterministic Python, not a trained AI model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
+**Status:** early prototype (v0.2.0). The current release is deterministic Python, not a trained AI model. It is not field-validated, a medical or emergency dispatch system, or a system for deciding who receives aid. Human review is essential.
 
 ## Features
 
@@ -64,3 +64,28 @@ See [Privacy and safe use](PRIVACY.md) for limits and data handling, [Roadmap](R
 ## License
 
 MIT; see [LICENSE](LICENSE). Maintained under the GitHub account [xash110](https://github.com/xash110).
+
+## Browser dashboard (v0.2)
+
+The dashboard in [docs/](docs/) is a static, dependency-free application. Run it locally:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open http://127.0.0.1:8000/ in a modern browser. No API keys, external libraries, telemetry or backend are required. The dashboard supports English and Urdu (right-to-left), editable aggregate assessment and supply records, fixed-schema CSV imports and internal CSV exports, and a downloadable assessment situation report. The synthetic example is loaded initially; replacing inputs requires confirmation. Language drafts have not been independently reviewed.
+
+CSV headers must match exactly:
+
+- Assessment: `zone,sector,households_needing,households_reached`
+- Supplies: `item,target,available`
+
+Files are processed in browser memory, not uploaded. Refreshing discards edits; downloaded files remain on the device. CSV imports are limited to 5 MB and 10,000 rows. Exports accept only validated enumerated labels and integer counts, reducing spreadsheet formula injection opportunities. The CSV export is internal-use only, not a safe public release. The report excludes suppressed sectors and requires a disclosure-risk acknowledgment before download. These controls do not anonymize information; do not use real beneficiary or sensitive data in public demonstrations.
+
+Run the dashboard logic tests with Node.js 20+ and Python installed:
+
+```bash
+node --test tests/dashboard.test.mjs
+```
+
+The static docs folder can be hosted with GitHub Pages (main branch, /docs folder); hosting is separate from local processing. GitHub may log ordinary page request metadata; no case data should be entered in public demo contexts.
